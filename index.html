@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaClean Kuwait | Cleaning Services</title>
+  <meta name="description" content="احجز خدمات تنظيف احترافية في الكويت وحدد الخدمة واليوم والساعة المناسبة لك.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#092f34;
+      --navy-2:#0d4148;
+      --teal:#0f8f83;
+      --teal-2:#18b7a6;
+      --mint:#dff7f3;
+      --gold:#f4b942;
+      --sand:#f7f8f4;
+      --white:#fff;
+      --ink:#15383a;
+      --muted:#708688;
+      --line:#dce8e7;
+      --danger:#c93636;
+      --success:#168353;
+      --shadow-sm:0 10px 30px rgba(9,47,52,.08);
+      --shadow-md:0 22px 60px rgba(9,47,52,.14);
+      --shadow-lg:0 38px 100px rgba(9,47,52,.22);
+      --transition:220ms ease;
+    }
+
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    html{scroll-padding-top:88px}
+    body{
+      margin:0;
+      font-family:"Cairo",sans-serif;
+      color:var(--ink);
+      background:var(--sand);
+      overflow-x:hidden;
+      animation:pageEnter .6s ease;
+    }
+    html[dir="ltr"] body{font-family:"Manrope","Cairo",sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{text-decoration:none;color:inherit}
+    img{display:block;width:100%}
+    .container{width:min(1180px,calc(100% - 30px));margin-inline:auto}
+
+    .site-header{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,255,255,.88);
+      border-bottom:1px solid rgba(9,47,52,.08);
+      backdrop-filter:blur(18px)
+    }
+    .header-inner{
+      min-height:78px;
+      display:flex;align-items:center;justify-content:space-between;gap:18px
+    }
+    .brand{display:flex;align-items:center;gap:11px}
+    .brand-mark{
+      width:46px;height:46px;display:grid;place-items:center;
+      border-radius:15px;color:#fff;
+      background:linear-gradient(145deg,var(--teal),var(--teal-2));
+      font:800 22px "Manrope",sans-serif;
+      box-shadow:0 13px 28px rgba(15,143,131,.25)
+    }
+    .brand-copy strong,.brand-copy small{display:block}
+    .brand-copy strong{font:800 20px "Manrope",sans-serif}
+    .brand-copy small{color:var(--muted);font-size:10px}
+    .desktop-nav{display:flex;gap:22px;font-size:14px;font-weight:700}
+    .desktop-nav a{position:relative;padding:10px 0}
+    .desktop-nav a::after{
+      content:"";position:absolute;inset-inline-start:0;bottom:3px;
+      width:0;height:2px;background:var(--teal);transition:width var(--transition)
+    }
+    .desktop-nav a:hover::after{width:100%}
+    .header-actions{display:flex;align-items:center;gap:9px}
+    .language-toggle{
+      min-width:58px;height:40px;border:1px solid var(--line);border-radius:999px;
+      background:#fff;color:var(--navy);font-weight:800
+    }
+    .header-book{
+      padding:11px 18px;border-radius:999px;
+      color:#fff;background:var(--navy);font-weight:800;font-size:14px
+    }
+    .menu-toggle{display:none;border:0;background:transparent;font-size:24px}
+    .mobile-nav{display:none;padding:0 15px 18px;background:#fff}
+    .mobile-nav.open{display:grid}
+    .mobile-nav a{padding:11px;border-bottom:1px solid var(--line);font-weight:700}
+
+    .hero{
+      position:relative;min-height:690px;display:grid;align-items:center;overflow:hidden;
+      background:url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=2100&q=88") center/cover
+    }
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,31,35,.40),rgba(3,31,35,.88))}
+    html[dir="ltr"] .hero-overlay{background:linear-gradient(270deg,rgba(3,31,35,.40),rgba(3,31,35,.88))}
+    .hero-grid{
+      position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;
+      gap:50px;align-items:center;padding:95px 0;color:#fff
+    }
+    .eyebrow,.section-kicker{
+      display:inline-flex;align-items:center;gap:8px;
+      color:var(--teal-2);font-weight:800;font-size:13px
+    }
+    .hero .eyebrow{
+      padding:8px 14px;border:1px solid rgba(255,255,255,.2);
+      border-radius:999px;color:#fff;background:rgba(255,255,255,.1);
+      backdrop-filter:blur(10px)
+    }
+    .hero h1{font-size:clamp(50px,7vw,86px);line-height:1.04;letter-spacing:-2px;margin:22px 0 18px}
+    .hero h1 span{color:#89eee1}
+    .hero p{max-width:650px;color:rgba(255,255,255,.82);font-size:18px;line-height:2}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .button{
+      min-height:52px;display:inline-flex;align-items:center;justify-content:center;
+      border:0;border-radius:999px;padding:0 24px;font-weight:800;
+      transition:transform var(--transition),box-shadow var(--transition)
+    }
+    .button:hover{transform:translateY(-2px)}
+    .button.primary{
+      color:#fff;background:linear-gradient(135deg,var(--teal),var(--teal-2));
+      box-shadow:0 15px 35px rgba(15,143,131,.28)
+    }
+    .button.secondary{color:var(--ink);background:#edf3f2}
+    .button.ghost{color:#fff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09)}
+    .hero-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;color:rgba(255,255,255,.8);font-size:13px}
+    .hero-card{
+      position:relative;padding:34px;border:1px solid rgba(255,255,255,.2);
+      border-radius:30px;background:rgba(255,255,255,.12);
+      backdrop-filter:blur(20px);box-shadow:0 30px 80px rgba(0,0,0,.2)
+    }
+    .hero-card-icon{font-size:42px}
+    .hero-card h2{font-size:30px;margin:15px 0 8px}
+    .hero-card p{font-size:14px;line-height:1.8}
+    .hero-card>a{display:inline-block;margin-top:22px;color:#a2f4ea;font-weight:800}
+    .floating-badge{
+      position:absolute;top:-14px;inset-inline-end:22px;
+      padding:8px 13px;border-radius:999px;color:var(--navy);
+      background:#fff;font-size:12px;font-weight:800
+    }
+    .mini-steps{display:flex;align-items:center;gap:8px;margin-top:23px}
+    .mini-steps span{
+      width:31px;height:31px;display:grid;place-items:center;
+      border-radius:50%;background:rgba(255,255,255,.15);font-weight:800
+    }
+    .mini-steps i{flex:1;height:2px;background:rgba(255,255,255,.2)}
+
+    .stats-strip{position:relative;z-index:3;margin-top:-42px}
+    .stats-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
+      border-radius:24px;background:#fff;box-shadow:var(--shadow-md)
+    }
+    .stats-grid article{padding:24px;text-align:center;border-inline-end:1px solid var(--line)}
+    .stats-grid article:last-child{border-inline-end:0}
+    .stats-grid strong,.stats-grid span{display:block}
+    .stats-grid strong{color:var(--teal);font:800 29px "Manrope",sans-serif}
+    .stats-grid span{color:var(--muted);font-size:13px}
+
+    .section{padding:105px 0}
+    .section-heading{text-align:center;max-width:720px;margin:0 auto 38px}
+    .section-heading h2,.about-copy h2,.faq-copy h2{
+      font-size:clamp(34px,5vw,54px);line-height:1.25;margin:8px 0 12px
+    }
+    .section-heading p,.about-copy p,.faq-copy p{color:var(--muted);line-height:1.9}
+
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about-gallery{position:relative;min-height:520px}
+    .about-main{width:79%;height:440px;object-fit:cover;border-radius:30px;box-shadow:var(--shadow-md)}
+    .about-small{
+      position:absolute;inset-inline-end:0;bottom:0;width:48%;height:250px;
+      object-fit:cover;border:9px solid var(--sand);border-radius:25px
+    }
+    .experience-card{
+      position:absolute;inset-inline-start:28px;bottom:24px;width:210px;
+      padding:16px;border-radius:17px;background:#fff;box-shadow:var(--shadow-sm)
+    }
+    .experience-card strong,.experience-card span{display:block}
+    .experience-card strong{color:var(--teal);font:800 18px "Manrope",sans-serif}
+    .experience-card span{margin-top:4px;color:var(--muted);font-size:11px}
+    .value-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .value-grid article{padding:15px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .value-grid span{color:var(--teal);font:800 12px "Manrope",sans-serif}
+    .value-grid strong,.value-grid small{display:block}
+    .value-grid strong{margin-top:5px}
+    .value-grid small{color:var(--muted);font-size:11px}
+
+    .services-section{background:#fff}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .service-card{
+      overflow:hidden;border:1px solid var(--line);border-radius:24px;
+      background:#fff;box-shadow:var(--shadow-sm);
+      transition:transform var(--transition),box-shadow var(--transition)
+    }
+    .service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+    .service-image{height:220px;object-fit:cover}
+    .service-content{padding:21px}
+    .service-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .service-content h3{margin:0;font-size:21px}
+    .service-price{color:var(--teal);font-weight:800;white-space:nowrap}
+    .service-content p{min-height:51px;color:var(--muted);font-size:13px;line-height:1.8}
+    .service-features{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+    .service-features span{
+      padding:6px 9px;border-radius:999px;background:var(--mint);
+      color:var(--teal);font-size:10px;font-weight:700
+    }
+    .service-card button{
+      width:100%;height:46px;margin-top:18px;border:0;border-radius:13px;
+      color:#fff;background:var(--navy);font-weight:800
+    }
+
+    .process-section{color:#fff;background:linear-gradient(145deg,var(--navy),var(--navy-2))}
+    .section-heading.light h2{color:#fff}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .process-grid article{
+      padding:25px;border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;background:rgba(255,255,255,.06)
+    }
+    .process-grid span{color:#78e7db;font:800 13px "Manrope",sans-serif}
+    .process-grid h3{font-size:20px}
+    .process-grid p{color:rgba(255,255,255,.65);font-size:13px;line-height:1.8}
+
+    .booking-section{background:linear-gradient(180deg,#f7f8f4,#eaf7f5)}
+    .booking-shell{
+      display:grid;grid-template-columns:.82fr 1.18fr;overflow:hidden;
+      border-radius:34px;background:#fff;box-shadow:var(--shadow-lg)
+    }
+    .booking-side{padding:38px;color:#fff;background:linear-gradient(155deg,var(--navy),var(--navy-2))}
+    .booking-side h2{font-size:40px;margin:12px 0}
+    .booking-side p{color:rgba(255,255,255,.72);line-height:1.9}
+    .booking-progress{display:grid;gap:11px;margin-top:30px}
+    .progress-step{
+      display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:14px;
+      color:rgba(255,255,255,.65);text-align:start;background:transparent;font-weight:700
+    }
+    .progress-step span{
+      width:34px;height:34px;display:grid;place-items:center;
+      border-radius:50%;background:rgba(255,255,255,.1)
+    }
+    .progress-step.active{color:#fff;background:rgba(255,255,255,.08)}
+    .progress-step.active span{color:var(--navy);background:#8cf0e4}
+    .booking-main{padding:38px}
+    .wizard-step{display:none}
+    .wizard-step.active{display:block;animation:fadeIn .25s ease}
+    .step-heading span{color:var(--teal);font-size:12px;font-weight:800}
+    .step-heading h3{font-size:31px;margin:5px 0 24px}
+    .service-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .service-choice{
+      position:relative;padding:17px;border:1px solid var(--line);
+      border-radius:17px;background:#fff;text-align:start
+    }
+    .service-choice.active{border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,143,131,.1)}
+    .service-choice strong,.service-choice small{display:block}
+    .service-choice strong{font-size:15px}
+    .service-choice small{margin-top:4px;color:var(--teal);font-weight:800}
+    .service-choice i{
+      position:absolute;top:15px;inset-inline-end:15px;
+      width:20px;height:20px;border:2px solid var(--line);border-radius:50%
+    }
+    .service-choice.active i{border:6px solid var(--teal)}
+
+    .field{display:grid;gap:7px}
+    .field>span{font-size:12px;font-weight:800}
+    .field input,.field textarea,.field select{
+      width:100%;padding:12px 13px;border:1px solid var(--line);
+      border-radius:13px;outline:none;background:#fff
+    }
+    .field input{height:48px}
+    .field textarea{min-height:100px;resize:vertical}
+    .field select{width:100%;height:48px;padding:0 13px;border:1px solid var(--line);border-radius:13px;outline:none;background:#fff}
+    .address-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+    .location-status{font-size:11px;color:var(--muted)}
+    .conditional-field{display:none}.conditional-field.show{display:grid}
+
+    .field input:focus,.field textarea:focus,.field select:focus{
+      border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,143,131,.1)
+    }
+    .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .field.full{grid-column:1/-1}
+    .availability-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}
+    .availability-head small{color:var(--muted)}
+    .time-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+    .time-slot{height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
+    .time-slot.active{color:#fff;border-color:var(--teal);background:var(--teal)}
+    .time-slot:disabled{cursor:not-allowed;color:#a1aaab;background:#f0f2f2;text-decoration:line-through}
+    .wizard-message,.submit-status{
+      display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:13px;font-weight:700
+    }
+    .wizard-message.show,.submit-status.show{display:block}
+    .message-info{color:#1d4ed8;background:#eff6ff}
+    .message-error{color:var(--danger);background:#fff1f2}
+    .message-success{color:var(--success);background:#ecfdf3}
+    .wizard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+    .wizard-actions.single{justify-content:flex-end}
+    .booking-summary{display:grid;gap:11px}
+    .summary-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .summary-row span{color:var(--muted)}
+    .summary-total{padding:16px;border-radius:15px;background:var(--mint)}
+    .summary-total strong{color:var(--teal);font-size:21px}
+
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review-card{
+      position:relative;min-height:245px;padding:28px;
+      border:1px solid var(--line);border-radius:21px;background:#fff;box-shadow:var(--shadow-sm)
+    }
+    .review-card.featured{
+      color:#fff;border-color:transparent;
+      background:linear-gradient(145deg,var(--navy),var(--navy-2));
+      transform:translateY(-10px)
+    }
+    .review-card.featured p,.review-card.featured small{color:rgba(255,255,255,.72)}
+    .review-head{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+    .avatar{
+      width:48px;height:48px;display:grid;place-items:center;
+      border-radius:50%;color:#fff;background:linear-gradient(145deg,var(--teal),var(--teal-2));font-weight:800
+    }
+    .review-head strong,.review-head small{display:block}
+    .review-head small{color:var(--muted);font-size:11px}
+    .stars{color:var(--gold);letter-spacing:2px}
+    .review-card p{color:var(--muted);line-height:1.9}
+
+    .faq-section{background:#fff}
+    .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+    .accordion{display:grid;gap:10px}
+    .faq-item{overflow:hidden;border:1px solid var(--line);border-radius:16px}
+    .faq-item button{
+      width:100%;display:flex;justify-content:space-between;
+      padding:17px;border:0;background:#fff;text-align:start;font-weight:800
+    }
+    .faq-item div{max-height:0;overflow:hidden;transition:max-height .25s ease}
+    .faq-item div p{margin:0;padding:0 17px 17px;color:var(--muted);line-height:1.8}
+    .faq-item.open div{max-height:180px}
+
+    footer{color:#cfe4e2;background:var(--navy)}
+    .footer-grid{display:grid;grid-template-columns:1.4fr .7fr 1fr .7fr;gap:35px;padding:50px 0}
+    .footer-brand .brand-copy strong{color:#fff}
+    .footer-grid>div{display:grid;align-content:start;gap:9px}
+    .footer-grid a,.footer-grid span,.footer-grid p{color:#a9c8c5;font-size:13px}
+    .footer-grid>div>strong{color:#fff}
+    .copyright{padding:18px;text-align:center;border-top:1px solid rgba(255,255,255,.08);font-size:12px}
+
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes pageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+
+
+    .payment-choice-box{
+      margin-top:22px;
+      padding:20px;
+      border:2px solid rgba(15,143,131,.22);
+      border-radius:20px;
+      background:linear-gradient(180deg,#f6fffd,#ffffff);
+    }
+    .payment-choice-heading{margin-bottom:14px}
+    .payment-choice-heading span{
+      color:var(--teal);
+      font-size:12px;
+      font-weight:800;
+    }
+    .payment-choice-heading h4{
+      margin:4px 0 0;
+      font-size:22px;
+    }
+
+    .payment-methods{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:18px;
+    }
+    .payment-option{
+      position:relative;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:17px;
+      background:#fff;
+      text-align:start;
+      transition:border-color var(--transition),box-shadow var(--transition),transform var(--transition);
+    }
+    .payment-option:hover{transform:translateY(-2px)}
+    .payment-option.active{
+      border-color:var(--teal);
+      box-shadow:0 0 0 4px rgba(15,143,131,.10);
+    }
+    .payment-option strong,.payment-option small{display:block}
+    .payment-option strong{font-size:15px}
+    .payment-option small{margin-top:5px;color:var(--muted);line-height:1.7}
+    .payment-option i{
+      position:absolute;
+      top:15px;
+      inset-inline-end:15px;
+      width:20px;
+      height:20px;
+      border:2px solid var(--line);
+      border-radius:50%;
+    }
+    .payment-option.active i{border:6px solid var(--teal)}
+    .availability-confirmation{
+      margin-top:14px;
+      padding:12px;
+      border-radius:12px;
+      background:#ecfdf3;
+      color:var(--success);
+      font-weight:700;
+      display:none;
+    }
+    .availability-confirmation.show{display:block}
+
+    @media(max-width:1000px){
+      .desktop-nav{display:none}
+      .menu-toggle{display:block}
+      .header-book{display:none}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-card{max-width:520px}
+      .about-grid,.booking-shell,.faq-grid{grid-template-columns:1fr}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .process-grid{grid-template-columns:repeat(2,1fr)}
+      .stats-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:650px){
+      .hero{min-height:650px}
+      .hero-grid{padding:70px 0}
+      .hero h1{font-size:50px}
+      .hero-card{padding:24px}
+      .stats-grid{grid-template-columns:1fr 1fr}
+      .section{padding:78px 0}
+      .about-gallery{min-height:390px}
+      .about-main{height:330px}
+      .about-small{height:190px}
+      .value-grid,.services-grid,.service-choice-grid,.form-grid,.reviews-grid,.payment-methods{grid-template-columns:1fr}
+      .process-grid{grid-template-columns:1fr}
+      .booking-main,.booking-side{padding:24px}
+      .time-slots{grid-template-columns:repeat(2,1fr)}
+      .field.full{grid-column:auto}
+      .wizard-actions{flex-direction:column-reverse}
+      .wizard-actions .button{width:100%}
+      .footer-grid{grid-template-columns:1fr}
+      .review-card.featured{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:62%;height:62%" aria-hidden="true"><path d="M12 2C12 2 7.5 7.4 7.5 11.5a4.5 4.5 0 0 0 9 0C16.5 7.4 12 2 12 2Z" fill="#fff"/><path d="M4.6 14.2l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9.9-1.8Z" fill="#fff" opacity=".85"/><path d="M19.2 13l.7 1.4 1.4.7-1.4.7-.7 1.4-.7-1.4-1.4-.7 1.4-.7.7-1.4Z" fill="#fff" opacity=".85"/></svg></span>
+        <span class="brand-copy">
+          <strong>NovaClean</strong>
+          <small data-i18n="brandTagline">نظافة بمعايير جديدة</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#home" data-i18n="navHome">الرئيسية</a>
+        <a href="#about" data-i18n="navAbout">من نحن</a>
+        <a href="#services" data-i18n="navServices">الخدمات</a>
+        <a href="#reviews" data-i18n="navReviews">آراء العملاء</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="language-toggle" id="languageToggle" type="button">EN</button>
+        <a class="header-account" id="headerAccountLink" href="customer-login.html" data-i18n="myAccount">حسابي</a>
+        <a class="header-book" href="#booking" data-i18n="bookNow">احجز الآن</a>
+        <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#home" data-i18n="navHome">الرئيسية</a>
+      <a href="#about" data-i18n="navAbout">من نحن</a>
+      <a href="#services" data-i18n="navServices">الخدمات</a>
+      <a href="#reviews" data-i18n="navReviews">آراء العملاء</a>
+      <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+      <a id="mobileAccountLink" href="customer-login.html" data-i18n="myAccount">حسابي</a>
+      <a href="#booking" data-i18n="bookNow">احجز الآن</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow" data-i18n="heroEyebrow">خدمات تنظيف احترافية داخل الكويت</span>
+          <h1 data-i18n-html="heroTitle">بيت أنظف.<br><span>وقت أهدأ.</span></h1>
+          <p data-i18n="heroText">
+            احجز خدمة التنظيف خلال دقائق، وحدد اليوم والساعة المناسبة لك.
+            كل موعد يُحجز مرة واحدة فقط ويُغلق تلقائيًا بعد التأكيد.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#booking" data-i18n="startBooking">ابدأ الحجز</a>
+            <a class="button ghost" href="#services" data-i18n="exploreServices">استكشف الخدمات</a>
+          </div>
+
+          <div class="hero-trust">
+            <span data-i18n="trust1">✓ حجز سريع</span>
+            <span data-i18n="trust2">✓ مواعيد دقيقة</span>
+            <span data-i18n="trust3">✓ دعم داخل الكويت</span>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="floating-badge" data-i18n="availableToday">متاح اليوم</div>
+          <span class="hero-card-icon">✨</span>
+          <h2 data-i18n="bookMinute">احجز في أقل من دقيقة</h2>
+          <p data-i18n="bookMinuteText">اختار الخدمة، التاريخ، والساعة ثم أدخل بياناتك.</p>
+          <div class="mini-steps">
+            <span>1</span><i></i><span>2</span><i></i><span>3</span><i></i><span>4</span>
+          </div>
+          <a href="#booking" data-i18n="startNow">ابدأ الآن ←</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <article><strong>5</strong><span data-i18n="statServices">خدمات أساسية</span></article>
+        <article><strong>9–5</strong><span data-i18n="statHours">مواعيد العمل</span></article>
+        <article><strong class="counter" data-target="1200" data-prefix="+">0</strong><span data-i18n="happyClients">عميل سعيد</span></article>
+        <article><strong class="counter" data-target="98" data-suffix="%">0</strong><span data-i18n="satisfaction">رضا العملاء</span></article>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-gallery reveal">
+          <img class="about-main" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85" alt="Cleaning team">
+          <img class="about-small" src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=85" alt="Cleaning supplies">
+          <div class="experience-card">
+            <strong>NovaClean</strong>
+            <span data-i18n="experienceText">خدمة منظمة من الحجز حتى الانتهاء</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <span class="section-kicker" data-i18n="aboutKicker">من نحن</span>
+          <h2 data-i18n="aboutTitle">نظافة موثوقة بدون تعقيد</h2>
+          <p data-i18n="aboutText1">
+            NovaClean شركة متخصصة في خدمات تنظيف المنازل والمكاتب داخل الكويت.
+            صممنا تجربة الحجز لتكون واضحة وسريعة.
+          </p>
+          <p data-i18n="aboutText2">
+            هدفنا تقديم خدمة منظمة بمواعيد دقيقة وتجربة مريحة للعميل من أول خطوة.
+          </p>
+
+          <div class="value-grid">
+            <article><span>01</span><strong data-i18n="value1">سهولة الحجز</strong><small data-i18n="value1Text">خطوات قليلة وواضحة</small></article>
+            <article><span>02</span><strong data-i18n="value2">دقة المواعيد</strong><small data-i18n="value2Text">كل موعد يُغلق بعد حجزه</small></article>
+            <article><span>03</span><strong data-i18n="value3">جودة الخدمة</strong><small data-i18n="value3Text">تفاصيل واضحة لكل خدمة</small></article>
+            <article><span>04</span><strong data-i18n="value4">دعم سريع</strong><small data-i18n="value4Text">متابعة الحجز والاستفسارات</small></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker" data-i18n="servicesKicker">خدماتنا</span>
+          <h2 data-i18n="servicesTitle">اختار الخدمة المناسبة لمساحتك</h2>
+          <p data-i18n="servicesText">الأسعار الحالية افتراضية ويمكن تعديلها بسهولة داخل الكود.</p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-heading light reveal">
+          <span class="section-kicker" data-i18n="processKicker">كيف تعمل الخدمة؟</span>
+          <h2 data-i18n="processTitle">من الحجز للتأكيد في أربع خطوات</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="reveal"><span>01</span><h3 data-i18n="process1">اختار الخدمة</h3><p data-i18n="process1Text">حدد نوع التنظيف المناسب.</p></article>
+          <article class="reveal"><span>02</span><h3 data-i18n="process2">حدد الموعد</h3><p data-i18n="process2Text">اختار يومًا وساعة متاحة.</p></article>
+          <article class="reveal"><span>03</span><h3 data-i18n="process3">أدخل بياناتك</h3><p data-i18n="process3Text">الاسم والهاتف والعنوان.</p></article>
+          <article class="reveal"><span>04</span><h3 data-i18n="process4">أكد الحجز</h3><p data-i18n="process4Text">يصلك رقم الحجز فورًا.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container">
+        <div class="booking-shell reveal">
+          <div class="booking-side">
+            <span class="section-kicker" data-i18n="bookingKicker">نظام الحجز</span>
+            <h2 data-i18n="bookingTitle">احجز خدمتك الآن</h2>
+            <p data-i18n="bookingText">اختار الخدمة واليوم والساعة المناسبة، ثم أكمل بيانات الحجز.</p>
+
+            <div class="booking-progress">
+              <button class="progress-step active" data-step-target="1"><span>1</span><b data-i18n="stepService">الخدمة</b></button>
+              <button class="progress-step" data-step-target="2"><span>2</span><b data-i18n="stepDate">الموعد</b></button>
+              <button class="progress-step" data-step-target="3"><span>3</span><b data-i18n="stepData">البيانات</b></button>
+              <button class="progress-step" data-step-target="4"><span>4</span><b data-i18n="stepReview">المراجعة</b></button>
+            </div>
+          </div>
+
+          <div class="booking-main">
+            <form id="bookingForm" novalidate>
+              <section class="wizard-step active" data-step="1">
+                <div class="step-heading">
+                  <span data-i18n="firstStep">الخطوة الأولى</span>
+                  <h3 data-i18n="chooseService">اختار الخدمة</h3>
+                </div>
+                <div class="service-choice-grid" id="serviceChoices"></div>
+                <div class="wizard-actions single">
+                  <button type="button" class="button primary next-step" data-i18n="next">التالي</button>
+                </div>
+              </section>
+
+              <section class="wizard-step" data-step="2">
+                <div class="step-heading">
+                  <span data-i18n="secondStep">الخطوة الثانية</span>
+                  <h3 data-i18n="chooseDateTime">اختار اليوم والساعة</h3>
+                </div>
+
+                <label class="field">
+                  <span data-i18n="dateLabel">التاريخ</span>
+                  <input id="bookingDate" name="bookingDate" type="date" required>
+                </label>
+
+                <div class="availability-head">
+                  <strong data-i18n="availableTimes">المواعيد المتاحة</strong>
+                  <small id="availabilityText" data-i18n="chooseDateFirst">اختار التاريخ أولًا</small>
+                </div>
+
+                <div class="time-slots" id="timeSlots"></div>
+                <input type="hidden" id="bookingTime" name="bookingTime" required>
+                <div class="wizard-message" id="availabilityMessage"></div>
+
+                <div class="wizard-actions">
+                  <button type="button" class="button secondary prev-step" data-i18n="previous">السابق</button>
+                  <button type="button" class="button primary next-step" data-i18n="next">التالي</button>
+                </div>
+              </section>
+
+              <section class="wizard-step" data-step="3">
+                <div class="step-heading">
+                  <span data-i18n="thirdStep">الخطوة الثالثة</span>
+                  <h3 data-i18n="customerData">بيانات العميل</h3>
+                </div>
+
+                <div class="form-grid">
+                  <label class="field">
+                    <span data-i18n="fullName">الاسم بالكامل</span>
+                    <input name="customerName" type="text" autocomplete="name" required>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="phone">رقم الهاتف</span>
+                    <input name="phone" type="tel" autocomplete="tel" required>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="email">البريد الإلكتروني</span>
+                    <input
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      data-i18n-placeholder="emailPlaceholder"
+                      placeholder="أدخل بريدك الإلكتروني"
+                      required
+                    >
+                  </label>
+                  <label class="field">
+                    <span data-i18n="governorate">المحافظة</span>
+                    <select name="governorate" required>
+                      <option value="" data-i18n="chooseGovernorate">اختر المحافظة</option>
+                      <option value="Capital">Capital</option>
+                      <option value="Hawalli">Hawalli</option>
+                      <option value="Farwaniya">Farwaniya</option>
+                      <option value="Mubarak Al-Kabeer">Mubarak Al-Kabeer</option>
+                      <option value="Ahmadi">Ahmadi</option>
+                      <option value="Jahra">Jahra</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="area">المنطقة</span>
+                    <input name="area" type="text" required>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="block">القطعة</span>
+                    <input name="block" type="text" required>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="avenue">الجادة</span>
+                    <input name="avenue" type="text">
+                  </label>
+                  <label class="field">
+                    <span data-i18n="street">الشارع</span>
+                    <input name="street" type="text" required>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="buildingNumber">رقم البيت / العمارة</span>
+                    <input name="buildingNumber" type="text" required>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="buildingType">نوع السكن</span>
+                    <select name="buildingType" id="buildingType" required>
+                      <option value="" data-i18n="chooseBuildingType">اختر النوع</option>
+                      <option value="House" data-i18n="house">بيت</option>
+                      <option value="Apartment" data-i18n="apartmentBuilding">عمارة / شقة</option>
+                    </select>
+                  </label>
+                  <label class="field conditional-field" id="floorField">
+                    <span data-i18n="floor">الدور</span>
+                    <input name="floor" type="text">
+                  </label>
+                  <label class="field conditional-field" id="apartmentField">
+                    <span data-i18n="apartment">رقم الشقة</span>
+                    <input name="apartment" type="text">
+                  </label>
+                  <label class="field full">
+                    <span data-i18n="googleMapsLocation">Google Maps Location</span>
+                    <input name="googleMapsUrl" id="googleMapsUrl" type="url" placeholder="https://maps.google.com/...">
+                    <div class="address-tools">
+                      <button type="button" class="button secondary" id="useMyLocation" data-i18n="useMyLocation">استخدم موقعي الحالي</button>
+                      <span class="location-status" id="locationStatus"></span>
+                    </div>
+                  </label>
+                  <label class="field full">
+                    <span data-i18n="notes">ملاحظات إضافية</span>
+                    <textarea name="notes" data-i18n-placeholder="notesPlaceholder" placeholder="مساحة المكان، تعليمات الدخول، أو أي تفاصيل مهمة"></textarea>
+                  </label>
+                </div>
+
+                <div class="wizard-actions">
+                  <button type="button" class="button secondary prev-step" data-i18n="previous">السابق</button>
+                  <button type="button" class="button primary next-step" data-i18n="reviewBooking">مراجعة الحجز</button>
+                </div>
+              </section>
+
+              <section class="wizard-step" data-step="4">
+                <div class="step-heading">
+                  <span data-i18n="fourthStep">الخطوة الرابعة</span>
+                  <h3 data-i18n="reviewDetails">راجع تفاصيل الحجز</h3>
+                </div>
+
+                <div class="booking-summary" id="bookingSummary"></div>
+
+                <div class="payment-choice-box">
+                  <div class="payment-choice-heading">
+                    <span data-i18n="paymentStepLabel">اختار طريقة الدفع</span>
+                    <h4 data-i18n="paymentStepTitle">كيف تريد الدفع؟</h4>
+                  </div>
+
+                  <div class="payment-methods" id="paymentMethods">
+                  <button class="payment-option" type="button" data-payment-method="cod">
+                    <i></i>
+                    <strong data-i18n="payOnArrival">الدفع عند الاستلام</strong>
+                    <small data-i18n="payOnArrivalText">ادفع بعد وصول فريق التنظيف.</small>
+                  </button>
+
+                  <button class="payment-option" type="button" data-payment-method="online">
+                    <i></i>
+                    <strong data-i18n="payOnline">الدفع أونلاين</strong>
+                    <small data-i18n="payOnlineText">انتقل إلى صفحة الدفع التجريبي.</small>
+                  </button>
+                  </div>
+                </div>
+
+                <div class="availability-confirmation" id="availabilityConfirmation"></div>
+                <div class="submit-status" id="submitStatus"></div>
+
+                <div class="wizard-actions">
+                  <button type="button" class="button secondary prev-step" data-i18n="editData">تعديل البيانات</button>
+                  <button type="submit" class="button primary" id="submitBooking" data-i18n="confirmBooking">تأكيد الحجز</button>
+                </div>
+              </section>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker" data-i18n="reviewsKicker">آراء العملاء</span>
+          <h2 data-i18n="reviewsTitle">ثقة مبنية على تجربة حقيقية</h2>
+          <p data-i18n="reviewsText">نماذج أولية ويمكن استبدالها بتقييمات حقيقية لاحقًا.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-head">
+              <div class="avatar">س</div>
+              <div><strong data-i18n="reviewName1">سارة العتيبي</strong><small data-i18n="reviewService1">تنظيف منزل</small></div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p data-i18n="reviewText1">الحجز كان واضح وسريع، والموعد اتأكد من غير اتصالات كثيرة.</p>
+          </article>
+
+          <article class="review-card featured reveal">
+            <div class="review-head">
+              <div class="avatar">م</div>
+              <div><strong data-i18n="reviewName2">محمد الشمري</strong><small data-i18n="reviewService2">تنظيف مكتب</small></div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p data-i18n="reviewText2">أكثر شيء عجبني هو دقة الموعد وسهولة اختيار الساعة من الموقع.</p>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-head">
+              <div class="avatar">ن</div>
+              <div><strong data-i18n="reviewName3">نورة المطيري</strong><small data-i18n="reviewService3">تنظيف عميق</small></div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p data-i18n="reviewText3">التفاصيل كانت واضحة من البداية، والنتيجة ممتازة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-copy reveal">
+          <span class="section-kicker" data-i18n="faqKicker">الأسئلة الشائعة</span>
+          <h2 data-i18n="faqTitle">كل ما تحتاج معرفته قبل الحجز</h2>
+          <p data-i18n="faqText">إجابات سريعة عن الحجز والمواعيد والتعديلات.</p>
+        </div>
+
+        <div class="accordion">
+          <article class="faq-item open">
+            <button type="button"><span data-i18n="faqQ1">كيف أحجز خدمة تنظيف؟</span><b>−</b></button>
+            <div><p data-i18n="faqA1">اختار الخدمة، ثم التاريخ والساعة، وأدخل بياناتك واضغط تأكيد الحجز.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button"><span data-i18n="faqQ2">هل يمكن الحجز في نفس اليوم؟</span><b>+</b></button>
+            <div><p data-i18n="faqA2">نعم، بشرط وجود موعد متاح في جدول الحجز.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button"><span data-i18n="faqQ3">كيف يمكنني تعديل أو إلغاء الحجز؟</span><b>+</b></button>
+            <div><p data-i18n="faqA3">تواصل معنا قبل الموعد مع ذكر رقم الحجز.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button"><span data-i18n="faqQ4">ما هي ساعات العمل؟</span><b>+</b></button>
+            <div><p data-i18n="faqA4">من السبت إلى الخميس، من 9 صباحًا حتى 5 مساءً، والجمعة إجازة.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:62%;height:62%" aria-hidden="true"><path d="M12 2C12 2 7.5 7.4 7.5 11.5a4.5 4.5 0 0 0 9 0C16.5 7.4 12 2 12 2Z" fill="#fff"/><path d="M4.6 14.2l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9.9-1.8Z" fill="#fff" opacity=".85"/><path d="M19.2 13l.7 1.4 1.4.7-1.4.7-.7 1.4-.7-1.4-1.4-.7 1.4-.7.7-1.4Z" fill="#fff" opacity=".85"/></svg></span>
+          <span class="brand-copy"><strong id="footerCompanyName">NovaClean</strong><small>Kuwait Cleaning Services</small></span>
+        </a>
+        <p data-i18n="footerText">نظافة بمعايير جديدة، وحجز أسهل في كل مرة.</p>
+      </div>
+      <div>
+        <strong data-i18n="quickLinks">روابط سريعة</strong>
+        <a href="#about" data-i18n="navAbout">من نحن</a>
+        <a href="#services" data-i18n="navServices">الخدمات</a>
+        <a href="#booking" data-i18n="bookNow">احجز الآن</a>
+      </div>
+      <div id="footerContact">
+        <strong data-i18n="contact">التواصل</strong>
+        <a id="footerPhone" href="#" style="display:none"></a>
+        <a id="footerEmail" href="#" style="display:none"></a>
+        <span id="footerAddress" style="display:none"></span>
+      </div>
+      <div>
+        <strong data-i18n="workingHours">ساعات العمل</strong>
+        <span data-i18n="satThu">السبت – الخميس</span>
+        <span id="footerWorkingHours">9:00 AM – 5:00 PM</span>
+        <span data-i18n="fridayClosed">الجمعة: إجازة</span>
+      </div>
+    </div>
+    <div class="copyright">© <span id="currentYear"></span> NovaClean Kuwait.</div>
+  </footer>
+
+  <script>
+    const N8N_BOOKING_URL =
+      "https://sennoh77.app.n8n.cloud/webhook/booking";
+
+    // Public customer-facing services endpoint.
+    // Keep this endpoint PUBLIC in n8n (do not use the admin key in the customer website).
+    const N8N_SERVICES_URL =
+      "https://sennoh77.app.n8n.cloud/webhook/services";
+    const N8N_SETTINGS_URL =
+      "https://sennoh77.app.n8n.cloud/webhook/settings";
+    const N8N_PUBLIC_BULK_URL =
+      "https://sennoh77.app.n8n.cloud/webhook/public/bulk";
+
+    (function(){
+      try{
+        const raw = localStorage.getItem("novacleanCustomer");
+        if(raw){
+          const c = JSON.parse(raw);
+          document.querySelectorAll("#headerAccountLink,#mobileAccountLink").forEach(el=>{
+            el.textContent = c.name || el.textContent;
+          });
+        }
+      }catch(e){}
+    })();
+
+    // Require a customer account before booking. Any click that would take
+    // the visitor to the booking form (or the "book now" button on a
+    // service card) is intercepted and redirected to the login page if
+    // there is no signed-in customer.
+    function isCustomerLoggedIn(){
+      try{ return !!localStorage.getItem("novacleanCustomer"); }catch(e){ return false; }
+    }
+    function redirectToLogin(){
+      window.location.href = "customer-login.html?redirect=booking";
+    }
+    document.addEventListener("click", function(event){
+      const bookLink = event.target.closest('a[href="#booking"]');
+      const bookServiceBtn = event.target.closest('[data-book-service]');
+      if((bookLink || bookServiceBtn) && !isCustomerLoggedIn()){
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        redirectToLogin();
+      }
+    }, true);
+    // If arriving back from login with #booking, and now logged in, scroll to it.
+    if(isCustomerLoggedIn() && window.location.hash === "#booking"){
+      window.addEventListener("DOMContentLoaded", function(){
+        const el = document.getElementById("booking");
+        if(el) el.scrollIntoView();
+      });
+    }
+
+    const translations = {
+      ar: {
+        brandTagline:"نظافة بمعايير جديدة", navHome:"الرئيسية", navAbout:"من نحن",
+        navServices:"الخدمات", navReviews:"آراء العملاء", navFaq:"الأسئلة الشائعة",
+        bookNow:"احجز الآن", myAccount:"حسابي", heroEyebrow:"خدمات تنظيف احترافية داخل الكويت",
+        heroTitle:'بيت أنظف.<br><span>وقت أهدأ.</span>',
+        heroText:"احجز خدمة التنظيف خلال دقائق، وحدد اليوم والساعة المناسبة لك. كل موعد يُحجز مرة واحدة فقط ويُغلق تلقائيًا بعد التأكيد.",
+        startBooking:"ابدأ الحجز", exploreServices:"استكشف الخدمات",
+        trust1:"✓ حجز سريع", trust2:"✓ مواعيد دقيقة", trust3:"✓ دعم داخل الكويت",
+        availableToday:"متاح اليوم", bookMinute:"احجز في أقل من دقيقة",
+        bookMinuteText:"اختار الخدمة، التاريخ، والساعة ثم أدخل بياناتك.",
+        startNow:"ابدأ الآن ←", statServices:"خدمات أساسية", statHours:"مواعيد العمل",
+        friday:"الجمعة", weeklyHoliday:"إجازة أسبوعية", happyClients:"عميل سعيد",
+        satisfaction:"رضا العملاء", experienceText:"خدمة منظمة من الحجز حتى الانتهاء",
+        aboutKicker:"من نحن", aboutTitle:"نظافة موثوقة بدون تعقيد",
+        aboutText1:"NovaClean شركة متخصصة في خدمات تنظيف المنازل والمكاتب داخل الكويت. صممنا تجربة الحجز لتكون واضحة وسريعة.",
+        aboutText2:"هدفنا تقديم خدمة منظمة بمواعيد دقيقة وتجربة مريحة للعميل من أول خطوة.",
+        value1:"سهولة الحجز", value1Text:"خطوات قليلة وواضحة",
+        value2:"دقة المواعيد", value2Text:"كل موعد يُغلق بعد حجزه",
+        value3:"جودة الخدمة", value3Text:"تفاصيل واضحة لكل خدمة",
+        value4:"دعم سريع", value4Text:"متابعة الحجز والاستفسارات",
+        servicesKicker:"خدماتنا", servicesTitle:"اختار الخدمة المناسبة لمساحتك",
+        servicesText:"الخدمات والأسعار يتم تحديثها تلقائيًا من نظام NovaClean.",
+        processKicker:"كيف تعمل الخدمة؟", processTitle:"من الحجز للتأكيد في أربع خطوات",
+        process1:"اختار الخدمة", process1Text:"حدد نوع التنظيف المناسب.",
+        process2:"حدد الموعد", process2Text:"اختار يومًا وساعة متاحة.",
+        process3:"أدخل بياناتك", process3Text:"الاسم والهاتف والبريد الإلكتروني والعنوان.",
+        process4:"أكد الحجز", process4Text:"يصلك رقم الحجز فورًا.",
+        bookingKicker:"نظام الحجز", bookingTitle:"احجز خدمتك الآن",
+        bookingText:"اختار الخدمة واليوم والساعة المناسبة، ثم أكمل بيانات الحجز.",
+        stepService:"الخدمة", stepDate:"الموعد", stepData:"البيانات", stepReview:"المراجعة",
+        firstStep:"الخطوة الأولى", chooseService:"اختار الخدمة", next:"التالي",
+        secondStep:"الخطوة الثانية", chooseDateTime:"اختار اليوم والساعة",
+        dateLabel:"التاريخ", availableTimes:"المواعيد المتاحة",
+        chooseDateFirst:"اختار التاريخ أولًا", previous:"السابق",
+        thirdStep:"الخطوة الثالثة", customerData:"بيانات العميل",
+        fullName:"الاسم بالكامل", phone:"رقم الهاتف", email:"البريد الإلكتروني", emailPlaceholder:"أدخل بريدك الإلكتروني", address:"العنوان", governorate:"المحافظة", chooseGovernorate:"اختر المحافظة", area:"المنطقة", block:"القطعة", avenue:"الجادة", street:"الشارع", buildingNumber:"رقم البيت / العمارة", buildingType:"نوع السكن", chooseBuildingType:"اختر النوع", house:"بيت", apartmentBuilding:"عمارة / شقة", floor:"الدور", apartment:"رقم الشقة", googleMapsLocation:"Google Maps Location", useMyLocation:"استخدم موقعي الحالي", locationCaptured:"تم حفظ موقعك ✓", locationDenied:"تعذر الحصول على موقعك. يمكنك لصق رابط Google Maps يدويًا.",
+        notes:"ملاحظات إضافية", notesPlaceholder:"مساحة المكان، تعليمات الدخول، أو أي تفاصيل مهمة",
+        reviewBooking:"مراجعة الحجز", fourthStep:"الخطوة الرابعة",
+        reviewDetails:"راجع تفاصيل الحجز", editData:"تعديل البيانات",
+        confirmBooking:"تأكيد ومتابعة", paymentStepLabel:"طريقة الدفع", paymentStepTitle:"اختار أحد الخيارين قبل تأكيد الحجز", payOnArrival:"الدفع عند الاستلام", payOnArrivalText:"ادفع بعد وصول فريق التنظيف.", payOnline:"الدفع أونلاين", payOnlineText:"انتقل إلى صفحة الدفع التجريبي.", checkingFinalAvailability:"جارٍ التأكد من أن الموعد ما زال متاحًا...", finalAvailable:"الموعد متاح ويمكنك إكمال الحجز.", finalUnavailable:"عذرًا، الموعد لم يعد متاحًا. اختار موعدًا آخر.", choosePaymentAlert:"اختار طريقة الدفع أولًا.", confirmCash:"تأكيد الحجز", confirmOnline:"الانتقال للدفع أونلاين", reviewsKicker:"آراء العملاء",
+        reviewsTitle:"ثقة مبنية على تجربة حقيقية",
+        reviewsText:"نماذج أولية ويمكن استبدالها بتقييمات حقيقية لاحقًا.",
+        reviewName1:"سارة العتيبي", reviewService1:"تنظيف منزل",
+        reviewText1:"الحجز كان واضح وسريع، والموعد اتأكد من غير اتصالات كثيرة.",
+        reviewName2:"محمد الشمري", reviewService2:"تنظيف مكتب",
+        reviewText2:"أكثر شيء عجبني هو دقة الموعد وسهولة اختيار الساعة من الموقع.",
+        reviewName3:"نورة المطيري", reviewService3:"تنظيف عميق",
+        reviewText3:"التفاصيل كانت واضحة من البداية، والنتيجة ممتازة.",
+        faqKicker:"الأسئلة الشائعة", faqTitle:"كل ما تحتاج معرفته قبل الحجز",
+        faqText:"إجابات سريعة عن الحجز والمواعيد والتعديلات.",
+        faqQ1:"كيف أحجز خدمة تنظيف؟",
+        faqA1:"اختار الخدمة، ثم التاريخ والساعة، وأدخل بياناتك واضغط تأكيد الحجز.",
+        faqQ2:"هل يمكن الحجز في نفس اليوم؟", faqA2:"نعم، بشرط وجود موعد متاح في جدول الحجز.",
+        faqQ3:"كيف يمكنني تعديل أو إلغاء الحجز؟", faqA3:"تواصل معنا قبل الموعد مع ذكر رقم الحجز.",
+        faqQ4:"ما هي ساعات العمل؟",
+        faqA4:"من السبت إلى الخميس، من 9 صباحًا حتى 5 مساءً، والجمعة إجازة.",
+        footerText:"نظافة بمعايير جديدة، وحجز أسهل في كل مرة.",
+        quickLinks:"روابط سريعة", contact:"التواصل", workingHours:"ساعات العمل",
+        satThu:"السبت – الخميس", fridayClosed:"الجمعة: إجازة",
+        chooseServiceAlert:"اختار الخدمة أولًا.", chooseDateAlert:"اختار التاريخ أولًا.",
+        fridayAlert:"يوم الجمعة إجازة أسبوعية. اختار يومًا آخر.",
+        chooseTimeAlert:"اختار ساعة متاحة أولًا.", checking:"جارٍ فحص المواعيد...",
+        loadingTimes:"جارٍ تحميل المواعيد المتاحة...", availableCount:"موعد متاح",
+        chooseSuitableTime:"اختار الساعة المناسبة لك.",
+        noTimes:"لا توجد مواعيد متاحة في هذا اليوم.",
+        connectionError:"تعذر الاتصال بنظام الحجز. حاول مرة أخرى بعد قليل.",
+        submitting:"جارٍ تأكيد الحجز...", checkingBooking:"جارٍ فحص الموعد وتسجيل الحجز...",
+        bookedError:"عذرًا، تم حجز هذا الموعد. اختار موعدًا آخر.",
+        bookingFailed:"تعذر تأكيد الحجز.",
+        summaryService:"الخدمة", summaryDate:"التاريخ", summaryTime:"الساعة",
+        summaryName:"الاسم", summaryPhone:"الهاتف", summaryEmail:"البريد الإلكتروني", summaryAddress:"العنوان",
+        summaryPrice:"السعر المبدئي", from:"من", currency:"د.ك"
+      },
+      en: {
+        brandTagline:"A New Standard of Clean", navHome:"Home", navAbout:"About Us",
+        navServices:"Services", navReviews:"Reviews", navFaq:"FAQ",
+        bookNow:"Book Now", myAccount:"My Account", heroEyebrow:"Professional cleaning services across Kuwait",
+        heroTitle:'A Cleaner Home.<br><span>A Calmer Day.</span>',
+        heroText:"Book your cleaning service in minutes and choose the date and time that suit you. Each time slot can only be booked once.",
+        startBooking:"Start Booking", exploreServices:"Explore Services",
+        trust1:"✓ Fast booking", trust2:"✓ Accurate timing", trust3:"✓ Kuwait support",
+        availableToday:"Available Today", bookMinute:"Book in under a minute",
+        bookMinuteText:"Choose a service, date and time, then enter your details.",
+        startNow:"Start Now →", statServices:"Core Services", statHours:"Working Hours",
+        friday:"Friday", weeklyHoliday:"Weekly Holiday", happyClients:"Happy Clients",
+        satisfaction:"Customer Satisfaction", experienceText:"A smooth service from booking to completion",
+        aboutKicker:"About Us", aboutTitle:"Reliable cleaning without the hassle",
+        aboutText1:"NovaClean provides professional home and office cleaning services across Kuwait. Our booking journey is designed to be clear and fast.",
+        aboutText2:"Our goal is to provide an organized service, accurate timing and a comfortable customer experience.",
+        value1:"Easy Booking", value1Text:"Simple and clear steps",
+        value2:"Accurate Timing", value2Text:"Every booked slot is locked",
+        value3:"Quality Service", value3Text:"Clear details for every service",
+        value4:"Quick Support", value4Text:"Booking and inquiry support",
+        servicesKicker:"Our Services", servicesTitle:"Choose the right service for your space",
+        servicesText:"Services and prices are updated automatically from the NovaClean system.",
+        processKicker:"How It Works", processTitle:"From booking to confirmation in four steps",
+        process1:"Choose a Service", process1Text:"Select the right cleaning option.",
+        process2:"Choose a Time", process2Text:"Pick an available date and hour.",
+        process3:"Enter Your Details", process3Text:"Name, phone, email and address.",
+        process4:"Confirm Booking", process4Text:"Receive your booking number instantly.",
+        bookingKicker:"Booking System", bookingTitle:"Book Your Service Now",
+        bookingText:"Choose the service, date and available time, then complete your details.",
+        stepService:"Service", stepDate:"Date & Time", stepData:"Details", stepReview:"Review",
+        firstStep:"Step One", chooseService:"Choose a Service", next:"Next",
+        secondStep:"Step Two", chooseDateTime:"Choose Date and Time",
+        dateLabel:"Date", availableTimes:"Available Times",
+        chooseDateFirst:"Choose a date first", previous:"Back",
+        thirdStep:"Step Three", customerData:"Customer Details",
+        fullName:"Full Name", phone:"Phone Number", email:"Email Address", emailPlaceholder:"Enter your email", address:"Address", governorate:"Governorate", chooseGovernorate:"Choose governorate", area:"Area", block:"Block", avenue:"Avenue", street:"Street", buildingNumber:"House / Building No.", buildingType:"Property Type", chooseBuildingType:"Choose type", house:"House", apartmentBuilding:"Apartment / Building", floor:"Floor", apartment:"Apartment No.", googleMapsLocation:"Google Maps Location", useMyLocation:"Use My Current Location", locationCaptured:"Location saved ✓", locationDenied:"Could not get your location. You can paste a Google Maps link manually.",
+        notes:"Additional Notes", notesPlaceholder:"Property size, access instructions, or any important details",
+        reviewBooking:"Review Booking", fourthStep:"Step Four",
+        reviewDetails:"Review Booking Details", editData:"Edit Details",
+        confirmBooking:"Confirm & Continue", paymentStepLabel:"Payment Method", paymentStepTitle:"Choose one option before confirming", payOnArrival:"Pay on Arrival", payOnArrivalText:"Pay when the cleaning team arrives.", payOnline:"Pay Online", payOnlineText:"Continue to the test payment page.", checkingFinalAvailability:"Checking that the appointment is still available...", finalAvailable:"The appointment is available. You can continue.", finalUnavailable:"Sorry, this appointment is no longer available. Choose another time.", choosePaymentAlert:"Please choose a payment method.", confirmCash:"Confirm Booking", confirmOnline:"Continue to Online Payment", reviewsKicker:"Customer Reviews",
+        reviewsTitle:"Trust built on real experiences",
+        reviewsText:"Sample reviews that can be replaced with real customer feedback later.",
+        reviewName1:"Sarah Alotaibi", reviewService1:"Home Cleaning",
+        reviewText1:"The booking process was clear and quick, and the appointment was confirmed smoothly.",
+        reviewName2:"Mohammed Alshammari", reviewService2:"Office Cleaning",
+        reviewText2:"I liked the accurate timing and how easy it was to choose a slot online.",
+        reviewName3:"Noura Almutairi", reviewService3:"Deep Cleaning",
+        reviewText3:"Everything was clear from the beginning and the result was excellent.",
+        faqKicker:"FAQ", faqTitle:"Everything you need before booking",
+        faqText:"Quick answers about booking, timing and changes.",
+        faqQ1:"How do I book a cleaning service?",
+        faqA1:"Choose the service, date and time, enter your details and confirm the booking.",
+        faqQ2:"Can I book on the same day?", faqA2:"Yes, if an available slot appears in the booking schedule.",
+        faqQ3:"How can I change or cancel a booking?", faqA3:"Contact us before the appointment and provide your booking number.",
+        faqQ4:"What are your working hours?",
+        faqA4:"Saturday to Thursday, 9:00 AM to 5:00 PM. Friday is closed.",
+        footerText:"A new standard of clean, with an easier booking experience.",
+        quickLinks:"Quick Links", contact:"Contact", workingHours:"Working Hours",
+        satThu:"Saturday – Thursday", fridayClosed:"Friday: Closed",
+        chooseServiceAlert:"Please choose a service first.", chooseDateAlert:"Please choose a date first.",
+        fridayAlert:"Friday is our weekly holiday. Please choose another day.",
+        chooseTimeAlert:"Please choose an available time.", checking:"Checking availability...",
+        loadingTimes:"Loading available times...", availableCount:"available slots",
+        chooseSuitableTime:"Choose the time that suits you.",
+        noTimes:"No available times on this date.",
+        connectionError:"Could not connect to the booking system. Please try again shortly.",
+        submitting:"Confirming booking...", checkingBooking:"Checking and saving your booking...",
+        bookedError:"Sorry, this time has already been booked. Please choose another slot.",
+        bookingFailed:"Unable to confirm the booking.",
+        summaryService:"Service", summaryDate:"Date", summaryTime:"Time",
+        summaryName:"Name", summaryPhone:"Phone", summaryEmail:"Email", summaryAddress:"Address",
+        summaryPrice:"Starting Price", from:"From", currency:"KWD"
+      }
+    };
+
+    let serviceData = [
+      {
+        id:"home-cleaning", price:15,
+        image:"https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=82",
+        ar:{name:"تنظيف منزل",description:"تنظيف مرتب للغرف والمطبخ والحمامات والأرضيات.",features:["غرف","مطبخ","حمامات"]},
+        en:{name:"Home Cleaning",description:"Organized cleaning for rooms, kitchen, bathrooms and floors.",features:["Rooms","Kitchen","Bathrooms"]}
+      },
+      {
+        id:"office-cleaning", price:20,
+        image:"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=82",
+        ar:{name:"تنظيف مكتب",description:"خدمة تنظيف للمكاتب والمساحات التجارية الصغيرة.",features:["مكاتب","أرضيات","أسطح"]},
+        en:{name:"Office Cleaning",description:"Cleaning for offices and small commercial spaces.",features:["Desks","Floors","Surfaces"]}
+      },
+      {
+        id:"sofa-cleaning", price:12,
+        image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=82",
+        ar:{name:"تنظيف كنب ومجالس",description:"تنظيف الكنب والمجالس والعناية بالبقع الظاهرة.",features:["كنب","مجالس","بقع"]},
+        en:{name:"Sofa & Majlis Cleaning",description:"Sofa and seating cleaning with visible stain care.",features:["Sofas","Seating","Stains"]}
+      },
+      {
+        id:"deep-cleaning", price:30,
+        image:"https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=900&q=82",
+        ar:{name:"تنظيف عميق",description:"تنظيف مكثف للمنازل بعد الانتقال أو المناسبات.",features:["تفاصيل دقيقة","تعقيم","تنظيف شامل"]},
+        en:{name:"Deep Cleaning",description:"Intensive cleaning after moving or special occasions.",features:["Details","Sanitizing","Full Clean"]}
+      },
+      {
+        id:"move-cleaning", price:35,
+        image:"https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=900&q=82",
+        ar:{name:"تنظيف قبل/بعد الانتقال",description:"تجهيز المكان قبل السكن أو بعد إخلائه بالكامل.",features:["منازل فارغة","مطابخ","حمامات"]},
+        en:{name:"Move-In / Move-Out Cleaning",description:"Prepare the property before moving in or after moving out.",features:["Empty Homes","Kitchens","Bathrooms"]}
+      }
+    ];
+
+
+    function normalizeServiceFromApi(item){
+      const serviceId = String(item.serviceId ?? item.id ?? "").trim();
+      if(!serviceId) return null;
+
+      const price = Number(item.priceKWD ?? item.price ?? 0);
+      const image =
+        item.imageUrl ||
+        item.image ||
+        "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=82";
+
+      const nameAr = item.nameAr || item.serviceNameAr || item.name || item.nameEn || "خدمة تنظيف";
+      const nameEn = item.nameEn || item.serviceNameEn || item.name || item.nameAr || "Cleaning Service";
+
+      const descriptionAr =
+        item.descriptionAr ||
+        item.description ||
+        "خدمة تنظيف احترافية من NovaClean.";
+
+      const descriptionEn =
+        item.descriptionEn ||
+        item.description ||
+        "Professional cleaning service by NovaClean.";
+
+      const featuresAr = Array.isArray(item.featuresAr)
+        ? item.featuresAr
+        : Array.isArray(item.features)
+          ? item.features
+          : ["تنظيف احترافي"];
+
+      const featuresEn = Array.isArray(item.featuresEn)
+        ? item.featuresEn
+        : Array.isArray(item.features)
+          ? item.features
+          : ["Professional Cleaning"];
+
+      return {
+        id: serviceId,
+        price,
+        image,
+        durationMinutes: Number(item.durationMinutes || 60),
+        ar:{
+          name:nameAr,
+          description:descriptionAr,
+          features:featuresAr
+        },
+        en:{
+          name:nameEn,
+          description:descriptionEn,
+          features:featuresEn
+        }
+      };
+    }
+
+    function extractServicesArray(data){
+      if(Array.isArray(data)) return data;
+      if(Array.isArray(data?.services)) return data.services;
+      if(Array.isArray(data?.data)) return data.data;
+      if(Array.isArray(data?.rows)) return data.rows;
+      return [];
+    }
+
+    function applyServicesFromApi(rawServicesArray){
+      const apiServices = extractServicesArray(rawServicesArray)
+        .filter(item => item.active !== false)
+        .map(normalizeServiceFromApi)
+        .filter(Boolean);
+
+      if(apiServices.length){
+        serviceData = apiServices;
+      }
+
+      const serviceCount = document.querySelector(".stats-grid article:first-child strong");
+      if(serviceCount) serviceCount.textContent = serviceData.length;
+
+      if(selectedService && !serviceData.some(s => s.id === selectedService.id)){
+        selectedService = null;
+      }
+
+      renderServices();
+    }
+
+    async function loadServicesFromN8N(){
+      try{
+        const response = await fetch(`${N8N_SERVICES_URL}?_=${Date.now()}`,{
+          method:"GET",
+          headers:{"Accept":"application/json"}
+        });
+
+        if(!response.ok){
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        applyServicesFromApi(data);
+        return true;
+      }catch(error){
+        console.warn("Could not load dynamic services from n8n. Using local fallback services.", error);
+        renderServices();
+        return false;
+      }
+    }
+
+    let siteSettings={companyName:"NovaClean",currency:"KWD",phone:"",email:"",address:"",workingFrom:"09:00",workingTo:"17:00",defaultLanguage:"ar"};
+    let availableTimes=[];
+    function buildWorkingTimes(from,to,step=60){const mins=v=>{const [h,m]=String(v||"00:00").split(":").map(Number);return h*60+m},fmt=n=>`${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`,out=[];for(let n=mins(from);n<mins(to);n+=step)out.push(fmt(n));return out}
+    function updateSettingsUI(){availableTimes=buildWorkingTimes(siteSettings.workingFrom,siteSettings.workingTo,60);document.querySelectorAll(".brand-copy strong").forEach(el=>el.textContent=siteSettings.companyName||"NovaClean");const wh=document.getElementById("footerWorkingHours");if(wh)wh.textContent=`${formatTime(siteSettings.workingFrom)} – ${formatTime(siteSettings.workingTo)}`;const ph=document.getElementById("footerPhone");if(ph){ph.textContent=siteSettings.phone||"";ph.href=`tel:${siteSettings.phone||""}`;ph.style.display=siteSettings.phone?"inline":"none"}const em=document.getElementById("footerEmail");if(em){em.textContent=siteSettings.email||"";em.href=`mailto:${siteSettings.email||""}`;em.style.display=siteSettings.email?"inline":"none"}const ad=document.getElementById("footerAddress");if(ad){ad.textContent=siteSettings.address||"";ad.style.display=siteSettings.address?"inline":"none"}}
+    function applySettingsFromApi(row){
+      if(row&&typeof row==="object")siteSettings={...siteSettings,...row};
+      if(!localStorage.getItem("novacleanLanguage"))currentLanguage=siteSettings.defaultLanguage||"ar";
+      updateSettingsUI();
+    }
+    async function loadSiteSettings(){try{const r=await fetch(`${N8N_SETTINGS_URL}?_=${Date.now()}`);if(!r.ok)throw new Error(`HTTP ${r.status}`);const raw=await r.json(),row=Array.isArray(raw)?raw[0]:(raw.settings||raw.data||raw.row||raw);applySettingsFromApi(row)}catch(err){console.warn("Settings endpoint not ready; defaults are being used.",err);applySettingsFromApi(null)}}
+
+    // Loads services + settings in a single n8n execution. Falls back
+    // automatically to the two separate legacy endpoints if the bulk
+    // endpoint is ever unavailable, so nothing breaks either way.
+    async function loadPublicDataFromN8N(){
+      try{
+        const response = await fetch(`${N8N_PUBLIC_BULK_URL}?_=${Date.now()}`,{method:"GET",headers:{"Accept":"application/json"}});
+        if(!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        applyServicesFromApi(data.services||[]);
+        applySettingsFromApi(data.settings||null);
+      }catch(error){
+        console.warn("Public bulk endpoint unavailable, falling back to separate requests.", error);
+        await Promise.allSettled([loadServicesFromN8N(), loadSiteSettings()]);
+      }
+      applyLanguage(currentLanguage);
+    }
+
+    let currentLanguage = localStorage.getItem("novacleanLanguage") || "ar";
+    let currentStep = 1;
+    let selectedService = null;
+    let selectedTime = "";
+    let selectedPaymentMethod = "";
+
+    const servicesGrid = document.getElementById("servicesGrid");
+    const serviceChoices = document.getElementById("serviceChoices");
+    const bookingForm = document.getElementById("bookingForm");
+    const dateInput = document.getElementById("bookingDate");
+    const timeInput = document.getElementById("bookingTime");
+    const timeSlots = document.getElementById("timeSlots");
+    const availabilityMessage = document.getElementById("availabilityMessage");
+    const availabilityText = document.getElementById("availabilityText");
+    const bookingSummary = document.getElementById("bookingSummary");
+    const submitStatus = document.getElementById("submitStatus");
+    const submitBooking = document.getElementById("submitBooking");
+    const availabilityConfirmation = document.getElementById("availabilityConfirmation");
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    dateInput.min = new Date().toISOString().split("T")[0];
+
+    function t(key){ return translations[currentLanguage][key] || key; }
+
+    function applyLanguage(language){
+      currentLanguage = language;
+      localStorage.setItem("novacleanLanguage", language);
+
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+      document.getElementById("languageToggle").textContent = language === "ar" ? "EN" : "AR";
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = t(element.dataset.i18n);
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(element => {
+        element.innerHTML = t(element.dataset.i18nHtml);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.placeholder = t(element.dataset.i18nPlaceholder);
+      });
+
+      renderServices();
+      renderTimeSlots([]);
+      if(currentStep === 4) renderSummary();
+    }
+
+    function money(value){
+      return currentLanguage === "ar"
+        ? `${Number(value).toFixed(3)} ${t("currency")}`
+        : `${t("currency")} ${Number(value).toFixed(3)}`;
+    }
+
+    function isFriday(value){
+      if(!value) return false;
+      const [year,month,day] = value.split("-").map(Number);
+      return new Date(year,month-1,day).getDay() === 5;
+    }
+
+    function formatTime(value){
+      if(!value) return "-";
+      const [hour,minute] = value.split(":").map(Number);
+      const date = new Date();
+      date.setHours(hour,minute,0,0);
+      return date.toLocaleTimeString(currentLanguage === "ar" ? "ar-KW" : "en-KW",{
+        hour:"numeric",minute:"2-digit"
+      });
+    }
+
+    function renderServices(){
+      servicesGrid.innerHTML = serviceData.map(service => {
+        const content = service[currentLanguage];
+        return `
+          <article class="service-card reveal visible">
+            <img class="service-image" src="${service.image}" alt="${content.name}" loading="lazy">
+            <div class="service-content">
+              <div class="service-top">
+                <h3>${content.name}</h3>
+                <span class="service-price">${t("from")} ${money(service.price)}</span>
+              </div>
+              <p>${content.description}</p>
+              <div class="service-features">
+                ${content.features.map(feature => `<span>${feature}</span>`).join("")}
+              </div>
+              <button type="button" data-book-service="${service.id}">${t("bookNow")}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      serviceChoices.innerHTML = serviceData.map(service => {
+        const content = service[currentLanguage];
+        return `
+          <button class="service-choice ${selectedService?.id===service.id?"active":""}" type="button" data-service-id="${service.id}">
+            <i></i>
+            <strong>${content.name}</strong>
+            <small>${money(service.price)}</small>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-book-service]").forEach(button => {
+        button.addEventListener("click",()=>{
+          selectService(button.dataset.bookService);
+          document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+        });
+      });
+
+      document.querySelectorAll("[data-service-id]").forEach(button => {
+        button.addEventListener("click",()=>selectService(button.dataset.serviceId));
+      });
+    }
+
+    function selectService(id){
+      selectedService = serviceData.find(service=>service.id===id) || null;
+      document.querySelectorAll(".service-choice").forEach(button=>{
+        button.classList.toggle("active",button.dataset.serviceId===id);
+      });
+    }
+
+    function setStep(step){
+      currentStep = step;
+      document.querySelectorAll(".wizard-step").forEach(section=>{
+        section.classList.toggle("active",Number(section.dataset.step)===step);
+      });
+      document.querySelectorAll(".progress-step").forEach(button=>{
+        button.classList.toggle("active",Number(button.dataset.stepTarget)===step);
+      });
+      if(step===4) renderSummary();
+    }
+
+    function showMessage(element,text,type){
+      element.textContent = text;
+      element.className = `${element.classList.contains("submit-status")?"submit-status":"wizard-message"} show message-${type}`;
+    }
+
+    function clearMessage(element){
+      element.textContent = "";
+      element.className = element.classList.contains("submit-status")?"submit-status":"wizard-message";
+    }
+
+    function validateStep(step){
+      if(step===1 && !selectedService){ alert(t("chooseServiceAlert")); return false; }
+      if(step===2){
+        if(!dateInput.value){ showMessage(availabilityMessage,t("chooseDateAlert"),"error"); return false; }
+        if(isFriday(dateInput.value)){ showMessage(availabilityMessage,t("fridayAlert"),"error"); return false; }
+        if(!selectedTime){ showMessage(availabilityMessage,t("chooseTimeAlert"),"error"); return false; }
+      }
+      if(step===3){
+        const requiredFields = bookingForm.querySelectorAll('[data-step="3"] input[required], [data-step="3"] select[required]');
+        for(const field of requiredFields){
+          if(!field.value.trim() || !field.checkValidity()){
+            field.focus();
+            field.reportValidity();
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function renderTimeSlots(bookedTimes=[]){
+      selectedTime = "";
+      timeInput.value = "";
+      timeSlots.innerHTML = availableTimes.map(time=>`
+        <button class="time-slot" type="button" data-time="${time}" ${bookedTimes.includes(time)?"disabled":""}>
+          ${formatTime(time)}
+        </button>
+      `).join("");
+
+      timeSlots.querySelectorAll(".time-slot:not(:disabled)").forEach(button=>{
+        button.addEventListener("click",()=>{
+          timeSlots.querySelectorAll(".time-slot").forEach(item=>item.classList.remove("active"));
+          button.classList.add("active");
+          selectedTime = button.dataset.time;
+          timeInput.value = selectedTime;
+          clearMessage(availabilityMessage);
+        });
+      });
+    }
+
+    function checkAvailability(date){
+      // The production /booking workflow performs the final availability check.
+      // Until a separate availability workflow is published, show all working slots
+      // and handle any conflict from /booking during final confirmation.
+      renderTimeSlots([]);
+      availabilityText.textContent = `${availableTimes.length} ${t("availableCount")}`;
+      showMessage(availabilityMessage,t("chooseSuitableTime"),"success");
+    }
+
+    function buildAddressObject(formData){
+      return {
+        governorate:String(formData.get("governorate")||"").trim(),
+        area:String(formData.get("area")||"").trim(),
+        block:String(formData.get("block")||"").trim(),
+        avenue:String(formData.get("avenue")||"").trim(),
+        street:String(formData.get("street")||"").trim(),
+        buildingNumber:String(formData.get("buildingNumber")||"").trim(),
+        buildingType:String(formData.get("buildingType")||"").trim(),
+        floor:String(formData.get("floor")||"").trim(),
+        apartment:String(formData.get("apartment")||"").trim(),
+        googleMapsUrl:String(formData.get("googleMapsUrl")||"").trim()
+      };
+    }
+
+    function formatAddress(address){
+      const parts = [
+        address.governorate,
+        address.area,
+        address.block ? `${currentLanguage==="ar"?"قطعة":"Block"} ${address.block}` : "",
+        address.avenue ? `${currentLanguage==="ar"?"جادة":"Avenue"} ${address.avenue}` : "",
+        address.street ? `${currentLanguage==="ar"?"شارع":"Street"} ${address.street}` : "",
+        address.buildingNumber ? `${currentLanguage==="ar"?"رقم":"No."} ${address.buildingNumber}` : "",
+        address.buildingType==="Apartment" && address.floor ? `${currentLanguage==="ar"?"الدور":"Floor"} ${address.floor}` : "",
+        address.buildingType==="Apartment" && address.apartment ? `${currentLanguage==="ar"?"شقة":"Apt"} ${address.apartment}` : ""
+      ].filter(Boolean);
+      return parts.join(" - ");
+    }
+
+    function renderSummary(){
+      const formData = new FormData(bookingForm);
+      const content = selectedService ? selectedService[currentLanguage] : null;
+
+      bookingSummary.innerHTML = `
+        <div class="summary-row"><span>${t("summaryService")}</span><strong>${content?.name||"-"}</strong></div>
+        <div class="summary-row"><span>${t("summaryDate")}</span><strong>${dateInput.value||"-"}</strong></div>
+        <div class="summary-row"><span>${t("summaryTime")}</span><strong>${selectedTime?formatTime(selectedTime):"-"}</strong></div>
+        <div class="summary-row"><span>${t("summaryName")}</span><strong>${formData.get("customerName")||"-"}</strong></div>
+        <div class="summary-row"><span>${t("summaryPhone")}</span><strong>${formData.get("phone")||"-"}</strong></div>
+        <div class="summary-row"><span>${t("summaryEmail")}</span><strong>${formData.get("email")||"-"}</strong></div>
+        <div class="summary-row"><span>${t("summaryAddress")}</span><strong>${formatAddress(buildAddressObject(formData))||"-"}</strong></div>
+        <div class="summary-row summary-total"><span>${t("summaryPrice")}</span><strong>${selectedService?money(selectedService.price):"-"}</strong></div>
+      `;
+    }
+
+    function generateBookingId(){ return `NC-${Date.now().toString().slice(-8)}`; }
+
+    async function createConfirmedBooking(payload){
+      const response = await fetch(N8N_BOOKING_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(payload)
+      });
+
+      const raw = await response.text();
+      let data = {};
+      try{ data = raw ? JSON.parse(raw) : {}; }catch{ data = {message:raw}; }
+
+      const localizedMessage =
+        currentLanguage === "ar"
+          ? (data.messageAr || data.message || "")
+          : (data.messageEn || data.message || "");
+
+      if(response.status === 409 || data.available === false){
+        const conflictError = new Error(localizedMessage || t("bookedError"));
+        conflictError.code = 409;
+        throw conflictError;
+      }
+
+      if(!response.ok || data.success === false){
+        throw new Error(localizedMessage || `HTTP ${response.status}`);
+      }
+
+      return data;
+    }
+
+    async function submitBookingRequest(){
+      if(!selectedPaymentMethod){
+        showMessage(submitStatus,t("choosePaymentAlert"),"error");
+        document.getElementById("paymentMethods").scrollIntoView({
+          behavior:"smooth",
+          block:"center"
+        });
+        return;
+      }
+
+      const formData = new FormData(bookingForm);
+      const bookingId = generateBookingId();
+      const localizedService = selectedService[currentLanguage];
+
+      const payload = {
+        action:"createBooking",
+        bookingId,
+        language:currentLanguage,
+        customerName:String(formData.get("customerName")||"").trim(),
+        phone:String(formData.get("phone")||"").trim(),
+        email:String(formData.get("email")||"").trim(),
+        address:formatAddress(buildAddressObject(formData)),
+        governorate:buildAddressObject(formData).governorate,
+        area:buildAddressObject(formData).area,
+        block:buildAddressObject(formData).block,
+        avenue:buildAddressObject(formData).avenue,
+        street:buildAddressObject(formData).street,
+        buildingNumber:buildAddressObject(formData).buildingNumber,
+        buildingType:buildAddressObject(formData).buildingType,
+        floor:buildAddressObject(formData).floor,
+        apartment:buildAddressObject(formData).apartment,
+        googleMapsUrl:buildAddressObject(formData).googleMapsUrl,
+        notes:String(formData.get("notes")||"").trim(),
+        serviceId:selectedService.id,
+        serviceName:localizedService.name,
+        priceKWD:selectedService.price,
+        date:dateInput.value,
+        time:selectedTime,
+        durationMinutes:Number(selectedService.durationMinutes || 60),
+        paymentMethod:selectedPaymentMethod,
+        createdAtIso:new Date().toISOString()
+      };
+
+      submitBooking.disabled = true;
+
+      try{
+        // Online payment: do not create the booking yet.
+        // Save it as pending and continue to the test-payment page.
+        if(selectedPaymentMethod==="online"){
+          localStorage.setItem(
+            "novacleanPendingBooking",
+            JSON.stringify({
+              ...payload,
+              status:"Pending Payment",
+              paymentStatus:"Pending"
+            })
+          );
+
+          window.location.href = "payment.html";
+          return;
+        }
+
+        // Cash on arrival:
+        // n8n receives one createBooking request and must check availability
+        // before inserting the row. This avoids duplicate booking requests.
+        submitBooking.textContent = t("checkingBooking");
+        showMessage(
+          submitStatus,
+          t("checkingFinalAvailability"),
+          "info"
+        );
+
+        const data = await createConfirmedBooking({
+          ...payload,
+          status:"Confirmed",
+          paymentStatus:"Cash on Arrival"
+        });
+
+        const confirmedBooking = {
+          ...payload,
+          status:"Confirmed",
+          paymentStatus:"Cash on Arrival",
+          bookingId:data.bookingId||bookingId,
+          message:(currentLanguage==="ar" ? (data.messageAr||data.message||"") : (data.messageEn||data.message||""))
+        };
+
+        localStorage.setItem(
+          "novacleanLastBooking",
+          JSON.stringify(confirmedBooking)
+        );
+
+        showMessage(
+          submitStatus,
+          currentLanguage==="ar"
+            ? "تم تأكيد الحجز بنجاح. جارٍ فتح صفحة التأكيد..."
+            : "Booking confirmed successfully. Opening confirmation...",
+          "success"
+        );
+
+        setTimeout(()=>{
+          window.location.href = "success.html";
+        },700);
+
+      }catch(error){
+        console.error(error);
+
+        const message =
+          error.message === "Failed to fetch"
+            ? (
+                currentLanguage==="ar"
+                  ? "تعذر الاتصال بنظام الحجز. تأكد أن الـWorkflow منشور وفعّال ثم حاول مرة أخرى."
+                  : "Could not connect to the booking system. Make sure the workflow is published and active, then try again."
+              )
+            : (error.message || t("bookingFailed"));
+
+        showMessage(submitStatus,message,"error");
+      }finally{
+        submitBooking.disabled = false;
+        submitBooking.textContent =
+          selectedPaymentMethod==="online"
+            ? t("confirmOnline")
+            : selectedPaymentMethod==="cod"
+              ? t("confirmCash")
+              : t("confirmBooking");
+      }
+    }
+
+    const buildingTypeSelect = document.getElementById("buildingType");
+    const floorField = document.getElementById("floorField");
+    const apartmentField = document.getElementById("apartmentField");
+    const googleMapsUrlInput = document.getElementById("googleMapsUrl");
+    const locationStatus = document.getElementById("locationStatus");
+
+    function updateBuildingFields(){
+      const isApartment = buildingTypeSelect.value === "Apartment";
+      floorField.classList.toggle("show",isApartment);
+      apartmentField.classList.toggle("show",isApartment);
+      floorField.querySelector("input").required = isApartment;
+      apartmentField.querySelector("input").required = isApartment;
+      if(!isApartment){
+        floorField.querySelector("input").value = "";
+        apartmentField.querySelector("input").value = "";
+      }
+    }
+    buildingTypeSelect.addEventListener("change",updateBuildingFields);
+    updateBuildingFields();
+
+    document.getElementById("useMyLocation").addEventListener("click",()=>{
+      locationStatus.textContent = "";
+      if(!navigator.geolocation){
+        locationStatus.textContent = t("locationDenied");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        position=>{
+          const lat = position.coords.latitude.toFixed(6);
+          const lng = position.coords.longitude.toFixed(6);
+          googleMapsUrlInput.value = `https://www.google.com/maps?q=${lat},${lng}`;
+          locationStatus.textContent = t("locationCaptured");
+        },
+        ()=>{
+          locationStatus.textContent = t("locationDenied");
+        },
+        {enableHighAccuracy:true,timeout:10000,maximumAge:60000}
+      );
+    });
+
+    document.getElementById("languageToggle").addEventListener("click",()=>{
+      applyLanguage(currentLanguage==="ar"?"en":"ar");
+    });
+
+    document.querySelectorAll(".next-step").forEach(button=>{
+      button.addEventListener("click",(event)=>{
+        event.preventDefault();
+        if(validateStep(currentStep)) setStep(Math.min(4,currentStep+1));
+      });
+    });
+
+    document.querySelectorAll(".prev-step").forEach(button=>{
+      button.addEventListener("click",(event)=>{
+        event.preventDefault();
+        setStep(Math.max(1,currentStep-1));
+      });
+    });
+
+    document.querySelectorAll(".progress-step").forEach(button=>{
+      button.addEventListener("click",(event)=>{
+        event.preventDefault();
+        const target = Number(button.dataset.stepTarget);
+        if(target<currentStep) setStep(target);
+      });
+    });
+
+    bookingForm.addEventListener("keydown",event=>{
+      if(event.key === "Enter" && currentStep !== 4){
+        event.preventDefault();
+      }
+    });
+
+
+    document.querySelectorAll("[data-payment-method]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        selectedPaymentMethod = button.dataset.paymentMethod;
+
+        document.querySelectorAll("[data-payment-method]").forEach(option=>{
+          option.classList.toggle(
+            "active",
+            option.dataset.paymentMethod===selectedPaymentMethod
+          );
+        });
+
+        submitBooking.textContent =
+          selectedPaymentMethod==="online"
+            ? t("confirmOnline")
+            : t("confirmCash");
+
+        clearMessage(submitStatus);
+        availabilityConfirmation.classList.remove("show");
+      });
+    });
+
+    dateInput.addEventListener("change",()=>{
+      if(!dateInput.value) return;
+      if(isFriday(dateInput.value)){
+        dateInput.value = "";
+        renderTimeSlots([]);
+        availabilityText.textContent = t("fridayAlert");
+        showMessage(availabilityMessage,t("fridayAlert"),"error");
+        return;
+      }
+      checkAvailability(dateInput.value);
+    });
+
+    bookingForm.addEventListener("submit",event=>{
+      event.preventDefault();
+
+      // Only the final confirmation button may create a booking.
+      // This prevents Back/Next/Enter navigation from accidentally submitting.
+      const submitter = event.submitter;
+      if(!submitter || submitter.id !== "submitBooking") return;
+
+      if(!isCustomerLoggedIn()){
+        redirectToLogin();
+        return;
+      }
+
+      if(
+        currentStep === 4 &&
+        validateStep(1) &&
+        validateStep(2) &&
+        validateStep(3)
+      ){
+        submitBookingRequest();
+      }
+    });
+
+    document.querySelectorAll(".faq-item button").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const item = button.closest(".faq-item");
+        const wasOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(faq=>{
+          faq.classList.remove("open");
+          faq.querySelector("b").textContent = "+";
+        });
+        if(!wasOpen){
+          item.classList.add("open");
+          item.querySelector("b").textContent = "−";
+        }
+      });
+    });
+
+    document.getElementById("menuToggle").addEventListener("click",()=>{
+      document.getElementById("mobileNav").classList.toggle("open");
+    });
+
+    document.querySelectorAll("#mobileNav a").forEach(link=>{
+      link.addEventListener("click",()=>document.getElementById("mobileNav").classList.remove("open"));
+    });
+
+    function observeRevealElements(){
+      const observer = new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },{threshold:.12});
+
+      document.querySelectorAll(".reveal:not(.visible)").forEach(element=>observer.observe(element));
+    }
+
+    function animateCounter(element){
+      const target = Number(element.dataset.target||0);
+      const prefix = element.dataset.prefix||"";
+      const suffix = element.dataset.suffix||"";
+      const start = performance.now();
+
+      function update(now){
+        const progress = Math.min((now-start)/1500,1);
+        const value = Math.floor(target*(1-Math.pow(1-progress,3)));
+        element.textContent = `${prefix}${value.toLocaleString(currentLanguage==="ar"?"ar-KW":"en-KW")}${suffix}`;
+        if(progress<1) requestAnimationFrame(update);
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting && !entry.target.dataset.animated){
+          entry.target.dataset.animated = "true";
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.4});
+
+    document.querySelectorAll(".counter").forEach(counter=>counterObserver.observe(counter));
+
+    document.querySelectorAll('a[href^="#"]').forEach(link=>{
+      link.addEventListener("click",event=>{
+        const target = document.querySelector(link.getAttribute("href"));
+        if(!target) return;
+        event.preventDefault();
+        target.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+    });
+
+    applyLanguage(currentLanguage);
+    observeRevealElements();
+
+    loadPublicDataFromN8N();
+</script>
+</body>
+</html>

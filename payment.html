@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaClean | Test Payment</title>
+  <style>
+    :root{
+      --navy:#092f34;--navy2:#0d4148;--teal:#0f8f83;--teal2:#18b7a6;
+      --mint:#dff7f3;--ink:#15383a;--muted:#708688;--line:#dce8e7;
+      --danger:#c93636;--success:#168353;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;padding:28px;
+      font-family:Arial,sans-serif;color:var(--ink);
+      background:linear-gradient(145deg,#effaf8,#fff);
+    }
+    .shell{
+      width:min(920px,100%);margin:auto;overflow:hidden;
+      border-radius:30px;background:#fff;
+      box-shadow:0 35px 100px rgba(9,47,52,.16)
+    }
+    .head{
+      padding:34px;color:#fff;
+      background:linear-gradient(145deg,var(--navy),var(--navy2))
+    }
+    .head h1{margin:0 0 8px;font-size:36px}
+    .head p{margin:0;color:rgba(255,255,255,.75)}
+    .body{padding:30px}
+    .summary{display:grid;gap:0;margin-bottom:24px}
+    .row{
+      display:flex;justify-content:space-between;gap:16px;
+      padding:13px 0;border-bottom:1px solid var(--line)
+    }
+    .row span{color:var(--muted)}
+    .total{
+      margin-top:10px;padding:16px;border-radius:14px;
+      border:0;background:var(--mint)
+    }
+    .total strong{font-size:22px;color:var(--teal)}
+    .methods{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:10px;margin-bottom:20px
+    }
+    .method{
+      min-height:56px;border:1px solid var(--line);
+      border-radius:14px;background:#fff;font-weight:800;cursor:pointer
+    }
+    .method.active{
+      border-color:var(--teal);
+      box-shadow:0 0 0 4px rgba(15,143,131,.10)
+    }
+    .test-note{
+      padding:13px;border-radius:13px;
+      background:#fff8df;color:#8a5b00;
+      font-size:13px;line-height:1.7
+    }
+    .payment-fields{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:14px;margin-top:20px
+    }
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-size:12px;font-weight:800}
+    input,select{
+      width:100%;height:48px;padding:0 13px;
+      border:1px solid var(--line);border-radius:12px;
+      background:#fff;outline:none
+    }
+    input:focus,select:focus{
+      border-color:var(--teal);
+      box-shadow:0 0 0 4px rgba(15,143,131,.10)
+    }
+    .apple-box{
+      display:none;margin-top:20px;padding:22px;
+      border:1px solid var(--line);border-radius:16px;
+      text-align:center;background:#fafafa
+    }
+    .apple-box strong{display:block;font-size:22px}
+    .apple-box small{display:block;margin-top:7px;color:var(--muted)}
+    .pay{
+      width:100%;height:54px;margin-top:20px;
+      border:0;border-radius:999px;color:#fff;
+      background:linear-gradient(135deg,var(--teal),var(--teal2));
+      font-weight:800;font-size:16px;cursor:pointer
+    }
+    .pay:disabled{opacity:.65;cursor:not-allowed}
+    .status{
+      display:none;margin-top:14px;padding:13px;
+      border-radius:13px;font-weight:700
+    }
+    .status.show{display:block}
+    .status.info{color:#1d4ed8;background:#eff6ff}
+    .status.success{color:var(--success);background:#ecfdf3}
+    .status.error{color:var(--danger);background:#fff1f2}
+    .back{
+      display:block;margin-top:15px;text-align:center;
+      color:var(--muted);text-decoration:none
+    }
+    @media(max-width:700px){
+      .methods,.payment-fields{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="head">
+      <h1>الدفع التجريبي</h1>
+      <p>هذه الصفحة للعرض فقط ولا تخصم أي مبلغ حقيقي.</p>
+    </section>
+
+    <section class="body">
+      <div class="summary">
+        <div class="row"><span>رقم الحجز</span><strong id="bookingId">—</strong></div>
+        <div class="row"><span>الخدمة</span><strong id="serviceName">—</strong></div>
+        <div class="row"><span>التاريخ</span><strong id="date">—</strong></div>
+        <div class="row"><span>الساعة</span><strong id="time">—</strong></div>
+        <div class="row total"><span>الإجمالي</span><strong id="amount">—</strong></div>
+      </div>
+
+      <div class="methods">
+        <button class="method active" type="button" data-method="knet">KNET</button>
+        <button class="method" type="button" data-method="card">Visa / Mastercard</button>
+        <button class="method" type="button" data-method="apple">Apple Pay</button>
+      </div>
+
+      <div class="test-note">
+        وضع تجريبي فقط — استخدم بيانات وهمية ولا تدخل بيانات بطاقة حقيقية.
+      </div>
+
+      <form id="paymentForm">
+        <div class="payment-fields" id="paymentFields">
+          <label class="field full" data-group="knet">
+            <span>البنك</span>
+            <select id="bankName">
+              <option value="">اختر البنك</option>
+              <option>National Bank of Kuwait</option>
+              <option>Kuwait Finance House</option>
+              <option>Boubyan Bank</option>
+              <option>Gulf Bank</option>
+            </select>
+          </label>
+
+          <label class="field full" data-group="knet card">
+            <span>رقم البطاقة التجريبي</span>
+            <input id="cardNumber" inputmode="numeric" placeholder="4111 1111 1111 1111">
+          </label>
+
+          <label class="field" data-group="knet card">
+            <span>تاريخ الانتهاء</span>
+            <input id="expiry" placeholder="12/30">
+          </label>
+
+          <label class="field" data-group="card">
+            <span>CVV</span>
+            <input id="cvv" inputmode="numeric" placeholder="123">
+          </label>
+
+          <label class="field" data-group="knet">
+            <span>PIN تجريبي</span>
+            <input id="pin" inputmode="numeric" placeholder="1234">
+          </label>
+
+          <label class="field full" data-group="card">
+            <span>اسم حامل البطاقة</span>
+            <input id="cardHolder" placeholder="Mahmoud Sameh">
+          </label>
+        </div>
+
+        <div class="apple-box" id="appleBox">
+          <strong> Pay</strong>
+          <small>اضغط زر الدفع لمحاكاة تأكيد Apple Pay.</small>
+        </div>
+
+        <button class="pay" id="payButton" type="submit">ادفع تجريبيًا</button>
+      </form>
+
+      <div class="status" id="status"></div>
+      <a class="back" href="index.html#booking">العودة لتعديل الحجز</a>
+    </section>
+  </main>
+
+  <script>
+    const N8N_WEBHOOK_URL =
+      "https://sennoh77.app.n8n.cloud/webhook/booking";
+
+    const booking = JSON.parse(
+      localStorage.getItem("novacleanPendingBooking") || "{}"
+    );
+
+    let selectedMethod = "knet";
+
+    const statusBox = document.getElementById("status");
+    const paymentFields = document.getElementById("paymentFields");
+    const appleBox = document.getElementById("appleBox");
+
+    function formatTime(value){
+      if(!value) return "—";
+      const [h,m] = value.split(":").map(Number);
+      const d = new Date();
+      d.setHours(h,m,0,0);
+      return d.toLocaleTimeString("ar-KW",{
+        hour:"numeric",
+        minute:"2-digit"
+      });
+    }
+
+    function setStatus(text,type){
+      statusBox.textContent = text;
+      statusBox.className = `status show ${type}`;
+    }
+
+    function updateFields(){
+      document.querySelectorAll("[data-group]").forEach(field=>{
+        const groups = field.dataset.group.split(" ");
+        field.style.display =
+          groups.includes(selectedMethod) ? "grid" : "none";
+      });
+
+      paymentFields.style.display =
+        selectedMethod==="apple" ? "none" : "grid";
+
+      appleBox.style.display =
+        selectedMethod==="apple" ? "block" : "none";
+    }
+
+    function validatePaymentFields(){
+      if(selectedMethod==="apple") return true;
+
+      const cardNumber = document.getElementById("cardNumber").value.trim();
+      const expiry = document.getElementById("expiry").value.trim();
+
+      if(!cardNumber || !expiry){
+        setStatus("اكتب بيانات الدفع التجريبية أولًا.","error");
+        return false;
+      }
+
+      if(selectedMethod==="knet"){
+        if(!document.getElementById("bankName").value){
+          setStatus("اختار البنك أولًا.","error");
+          return false;
+        }
+
+        if(!document.getElementById("pin").value.trim()){
+          setStatus("اكتب PIN تجريبيًا.","error");
+          return false;
+        }
+      }
+
+      if(selectedMethod==="card"){
+        if(
+          !document.getElementById("cvv").value.trim() ||
+          !document.getElementById("cardHolder").value.trim()
+        ){
+          setStatus("أكمل بيانات البطاقة التجريبية.","error");
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    document.getElementById("bookingId").textContent =
+      booking.bookingId || "—";
+    document.getElementById("serviceName").textContent =
+      booking.serviceName || "—";
+    document.getElementById("date").textContent =
+      booking.date || "—";
+    document.getElementById("time").textContent =
+      formatTime(booking.time);
+    document.getElementById("amount").textContent =
+      `${Number(booking.priceKWD||0).toFixed(3)} د.ك`;
+
+    document.querySelectorAll(".method").forEach(button=>{
+      button.addEventListener("click",()=>{
+        selectedMethod = button.dataset.method;
+
+        document.querySelectorAll(".method").forEach(item=>{
+          item.classList.toggle(
+            "active",
+            item.dataset.method===selectedMethod
+          );
+        });
+
+        statusBox.className = "status";
+        updateFields();
+      });
+    });
+
+    document.getElementById("paymentForm").addEventListener(
+      "submit",
+      async event=>{
+        event.preventDefault();
+
+        if(!booking.bookingId){
+          setStatus(
+            "لا توجد بيانات حجز. ارجع لصفحة الحجز أولًا.",
+            "error"
+          );
+          return;
+        }
+
+        if(!validatePaymentFields()) return;
+
+        const button = document.getElementById("payButton");
+        button.disabled = true;
+        button.textContent = "جارٍ الدفع التجريبي...";
+        setStatus(
+          "تمت محاكاة الدفع. جارٍ تأكيد الحجز...",
+          "info"
+        );
+
+        const paidBooking = {
+          ...booking,
+          action:"createBooking",
+          status:"Confirmed",
+          paymentMethod:selectedMethod,
+          paymentStatus:"Paid - Test",
+          paidAt:new Date().toISOString()
+        };
+
+        try{
+          // One final request only.
+          // n8n must check slot availability before appending the booking.
+          const response = await fetch(N8N_WEBHOOK_URL,{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(paidBooking)
+          });
+
+          const raw = await response.text();
+          let data = {};
+          try{
+            data = raw ? JSON.parse(raw) : {};
+          }catch{
+            data = {message:raw};
+          }
+
+          if(!response.ok){
+            throw new Error(data.message || `HTTP ${response.status}`);
+          }
+
+          if(data.success===false || data.available===false){
+            throw new Error(
+              data.message ||
+              "الموعد لم يعد متاحًا. ارجع واختار موعدًا آخر."
+            );
+          }
+
+          const confirmedBooking = {
+            ...paidBooking,
+            bookingId:data.bookingId||paidBooking.bookingId,
+            message:data.message||""
+          };
+
+          localStorage.setItem(
+            "novacleanLastBooking",
+            JSON.stringify(confirmedBooking)
+          );
+
+          localStorage.removeItem("novacleanPendingBooking");
+
+          setStatus(
+            "تم الدفع التجريبي وتأكيد الحجز بنجاح.",
+            "success"
+          );
+
+          setTimeout(()=>{
+            window.location.href="success.html";
+          },800);
+
+        }catch(error){
+          console.error(error);
+
+          const message =
+            error.message==="Failed to fetch"
+              ? "تعذر الاتصال بـ n8n. اضغط Listen for Test Event ثم حاول مرة أخرى."
+              : (error.message || "تعذر تأكيد الحجز.");
+
+          setStatus(message,"error");
+          button.disabled = false;
+          button.textContent = "حاول مرة أخرى";
+        }
+      }
+    );
+
+    updateFields();
+  </script>
+</body>
+</html>

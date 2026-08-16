@@ -1,0 +1,77 @@
+{
+  "bookings": [
+    {
+      "id": 1,
+      "bookingId": "NC-82014521",
+      "customerName": "سارة العتيبي",
+      "phone": "50000001",
+      "address": "السالمية",
+      "serviceId": "home-cleaning",
+      "serviceName": "تنظيف منزل",
+      "priceKWD": 15,
+      "date": "2026-08-07",
+      "time": "10:00",
+      "paymentMethod": "cod",
+      "paymentStatus": "Cash on Arrival",
+      "status": "Confirmed"
+    },
+    {
+      "id": 2,
+      "bookingId": "NC-82014522",
+      "customerName": "محمد الشمري",
+      "phone": "50000002",
+      "address": "حولي",
+      "serviceId": "office-cleaning",
+      "serviceName": "تنظيف مكتب",
+      "priceKWD": 20,
+      "date": "2026-08-07",
+      "time": "13:00",
+      "paymentMethod": "card",
+      "paymentStatus": "Paid - Test",
+      "status": "Completed"
+    }
+  ],
+  "services": [
+    {
+      "id": "home-cleaning",
+      "nameAr": "تنظيف منزل",
+      "nameEn": "Home Cleaning",
+      "price": 15,
+      "descriptionAr": "تنظيف الغرف والمطبخ والحمامات والأرضيات.",
+      "descriptionEn": "Cleaning rooms, kitchen, bathrooms and floors.",
+      "image": "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "office-cleaning",
+      "nameAr": "تنظيف مكتب",
+      "nameEn": "Office Cleaning",
+      "price": 20,
+      "descriptionAr": "تنظيف المكاتب والمساحات التجارية.",
+      "descriptionEn": "Cleaning offices and commercial spaces.",
+      "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=82"
+    },
+    {
+      "id": "deep-cleaning",
+      "nameAr": "تنظيف عميق",
+      "nameEn": "Deep Cleaning",
+      "price": 30,
+      "descriptionAr": "تنظيف شامل ومكثف للمكان.",
+      "descriptionEn": "Full intensive cleaning service.",
+      "image": "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=900&q=82"
+    }
+  ],
+  "schedule": [
+    {
+      "id": 1,
+      "date": "2026-08-08",
+      "time": "12:00",
+      "status": "Blocked"
+    }
+  ],
+  "notifications": [],
+  "employees": [],
+  "expenses": [],
+  "payroll": [],
+  "reviews": [],
+  "admins": []
+}
